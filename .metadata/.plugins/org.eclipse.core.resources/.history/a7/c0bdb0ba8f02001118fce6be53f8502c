@@ -1,0 +1,9 @@
+package br.com.trudev.ecommerce.dao;
+
+import org.springframework.data.repository.CrudRepository;
+
+import br.com.trudev.ecommerce.model.Variante;
+
+public interface VarianteDao extends CrudRepository <Variante, Integer> {
+
+}

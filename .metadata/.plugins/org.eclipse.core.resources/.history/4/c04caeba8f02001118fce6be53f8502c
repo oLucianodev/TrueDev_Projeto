@@ -1,0 +1,9 @@
+package br.com.trudev.ecommerce.service.variante;
+
+import br.com.trudev.ecommerce.model.Variante;
+
+public interface IVarianteService {
+	public Variante adicionarNova(Variante nova);
+	public Variante alterarDados (Variante variante);
+
+}

@@ -1,0 +1,27 @@
+package br.com.trudev.ecommerce.service.variante;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import br.com.trudev.ecommerce.dao.VarianteDao;
+import br.com.trudev.ecommerce.model.Variante;
+
+public class VarianteServiceImpl implements IVarianteService{
+	
+
+	
+	@Autowired
+	private VarianteDao dao;
+	@Override
+	public Variante adicionarNova(Variante nova) {
+		// TODO Auto-generated method stub
+		return dao.save(nova);
+	}
+
+	@Override
+	public Variante alterarDados(Variante variante) {
+		// TODO Auto-generated method stub
+		return dao.save(variante);
+	}
+	
+
+}

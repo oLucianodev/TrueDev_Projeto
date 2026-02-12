@@ -1,0 +1,42 @@
+package br.com.trudev.ecommerce.security;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+public class MySecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
+        http
+            // CSRF é útil para apps com sessão/cookies (browser). Em API stateless com token, geralmente desabilita.
+            .csrf(csrf -> csrf.disable())
+
+            // (Opcional) CORS: se você configurar um CorsConfigurationSource, isso liga o suporte
+            .cors(cors -> {})
+
+            // Regras de autorização (Spring Security 6)
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.GET,  "/produtos").permitAll()
+                .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
+                .requestMatchers(HttpMethod.POST, "/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/pedidos").permitAll()
+                .requestMatchers(HttpMethod.GET,  "/v3/api-docs/**").permitAll()
+                .requestMatchers(HttpMethod.GET,  "/swagger-ui/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/upload").permitAll()
+                .anyRequest().authenticated()
+            );
+
+        // Seu filtro roda antes do filtro padrão de autenticação por usuário/senha
+        http.addFilterBefore(new MyECFilter(), UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+    }
+}

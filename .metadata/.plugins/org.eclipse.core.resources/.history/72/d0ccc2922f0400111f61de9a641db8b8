@@ -1,0 +1,24 @@
+package br.com.trudev.ecommerce.dao;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+
+import br.com.trudev.ecommerce.dto.faturamentoMensal;
+import br.com.trudev.ecommerce.model.Pedido;
+
+public interface PedidoDao extends CrudRepository<Pedido, Integer> {
+	
+	public List<Pedido> findAllByStatus(Integer status);
+
+	
+	
+	// query para recuperar faturamneto
+	@Query("SELECT new "
+			+ "br.com.truedev.ecommerce.dto.faturamentoMensal(month(p.dataPedido, sum (p.valorTotal))"
+			+ "FROM pedido p"
+			+ "WHERW year(p.dataPedido) = :ano "
+			+ "GROUP BY mont(p.dataPedido) ")
+	public List<faturamentoMensal> recuperarFaturamento();
+}

@@ -1,0 +1,5 @@
+package br.com.trudev.ecommerce.dao;
+
+public interface VarianteDao {
+
+}

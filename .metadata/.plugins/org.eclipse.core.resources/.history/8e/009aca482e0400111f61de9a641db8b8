@@ -1,0 +1,13 @@
+package br.com.trudev.ecommerce.dao;
+
+import java.util.List;
+
+import org.springframework.data.repository.CrudRepository;
+
+import br.com.trudev.ecommerce.model.Pedido;
+
+public interface PedidoDao extends CrudRepository<Pedido, Integer> {
+	
+	public List<Pedido> findAllByStatus(Integer status);
+
+}

@@ -1,0 +1,46 @@
+package br.com.trudev.ecommerce.service.pedido;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import br.com.trudev.ecommerce.dao.PedidoDao;
+import br.com.trudev.ecommerce.model.Pedido;
+
+public class PedidoServiceImpl implements IPedidoService{
+	
+	@Autowired
+	private PedidoDao dao;
+
+	@Override
+	public Pedido criarNovopPedido(Pedido novo) {
+		// TODO Auto-generated method stub
+	
+		return null;
+	}
+
+	@Override
+	public Pedido alterarDados(Pedido pedido) {
+		// TODO Auto-generated method stub
+		return dao.save(pedido);
+	}
+
+	@Override
+	public List<Pedido> recuperarTodos() {
+		// TODO Auto-generated method stub
+		return (List<Pedido>) dao.findAll();
+	}
+
+	@Override
+	public Pedido recuperarPeloNumero(Integer numPedido) {
+		// TODO Auto-generated method stub
+		return dao.findById(numPedido).orElse(null);
+	}
+
+	@Override
+	public List<Pedido> recuperarPorStartus(Integer status) {
+		// TODO Auto-generated method stub
+		return dao.findAllByStatus(status);
+	}
+
+}
